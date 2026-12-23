@@ -1,0 +1,14 @@
+# win-env-manage 组合包（bundle）的 patch 层。
+#
+# 这个文件放在技能仓库根目录，market 仓库不复制技能，只用 git 源指向本仓库的某个提交：
+#   pnpm add "git+https://github.com/neilChenXie/win-env-manage.git#<40位提交>"
+# 安装后本行会挂上与仓库同名的插件，插件用包内 skills/ 注册技能提供方。
+
+- insert:
+    - id: 'win-env-manage'
+      name: 'win-env-manage'
+      # 默认使用包内 skills/，一般不需要 config。
+      # 需要改提供方名或指向别处时（绝对路径）取消注释：
+      # config:
+      #   providerName: win-env-manage
+      #   skillsDir: 'D:\path\to\skills'

@@ -1,0 +1,6 @@
+{
+  "name": "win-env-manage",
+  "description": "配置 Windows 开发环境并安全迁移 C 盘大体积文件夹。技能：c-drive-folder-mover、win-dev-env-setup。",
+  "version": "1.0.0",
+  "author": "Chen Xie"
+}

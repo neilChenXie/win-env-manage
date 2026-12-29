@@ -9,7 +9,7 @@
 | 项 | 取值 |
 |---|---|
 | 插件名 | `win-env-manage`（与市场登记名一致；仓库无 `package.json`） |
-| 当前版本 | `1.0.0` |
+| 当前版本 | `1.0.1` |
 | 作者 | `Chen Xie` |
 | 卡片文案 | `配置 Windows 开发环境并安全迁移 C 盘大体积文件夹。技能：c-drive-folder-mover、win-dev-env-setup。`（与市场侧登记同一口径） |
 | 技能清单 | `c-drive-folder-mover`、`win-dev-env-setup` |
@@ -26,7 +26,7 @@
    python -c "import json;d=json.load(open('.claude-plugin/plugin.json',encoding='utf-8'));assert all(k in d for k in ('name','version','description','author')),d;assert 'license' not in d,'不要声明 license';assert d['version'].replace('.','').isdigit(),d['version'];print('plugin.json OK',d['name'],d['version'])"
    ```
 
-   要求：输出 `plugin.json OK win-env-manage 1.0.0`；`description` 含技能清单且与 `skills/` 一致；占位值 0 命中。
+   要求：输出 `plugin.json OK win-env-manage 1.0.1`；`description` 含技能清单且与 `skills/` 一致；占位值 0 命中。
 
 5. **交付**：报告模式、插件名、版本（改前 → 改后）、作者、技能清单、自检结果；`git add` / `git commit` 由用户执行，不代跑 `git push`；推送后在 Claude/WorkBuddy 刷新索引并重装插件。
 
@@ -60,7 +60,7 @@
 |---|---|
 | 包名 / patch `id` / 插件 `name` | `win-env-manage`（三处一致） |
 | 提供方名 | `win-env-manage`（唯一真相在 `lib/index.js` 的 `DEFAULT_PROVIDER_NAME`） |
-| 当前版本 | `1.0.0` |
+| 当前版本 | `1.0.1` |
 | 卡片文案 | 中文「配置 Windows 开发环境并安全迁移 C 盘大体积文件夹。技能：c-drive-folder-mover、win-dev-env-setup。」/ 英文「Set up a Windows development environment and safely migrate large C-drive folders. Skills: c-drive-folder-mover, win-dev-env-setup.」 |
 | 技能清单 | `c-drive-folder-mover`、`win-dev-env-setup` |
 | 图标 | 沿用 `claude-plugin-creator` 模板 `icon.svg`（大熊猫图形，256×256，SVG 无外链、无脚本，与 `dsh-plugin-creator` 骨架模板 `icon.svg` 一致） |

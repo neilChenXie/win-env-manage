@@ -161,6 +161,15 @@ New-Item -ItemType Junction -Path "$env:USERPROFILE\.codebuddy\skills" -Target "
 
 写入前如目标文件已存在，先备份原文件或与用户确认是覆盖还是合并。
 
+**追加本机路径信息**：软件的安装位置和缓存文件位置每台电脑都不同，属于变量，因此不写死在 `assets/AGENTS.example.md` 中。向各个 Agent 写入全局设置时，先复制 `assets/AGENTS.example.md` 的内容，再从**本 skill 目录**下的 `config.md` 读取「软件的安装位置」和「缓存文件位置」，在正文末尾追加以下「本机路径配置」段落（将占位符替换为 `config.md` 中记录的实际绝对路径）：
+
+```markdown
+## 本机路径配置
+
+- 软件的安装位置：「软件的安装位置」
+- 缓存文件位置：「缓存文件位置」
+```
+
 ### Trae（国内版）
 
 #### 全局规则AGENTS.md
@@ -169,7 +178,7 @@ New-Item -ItemType Junction -Path "$env:USERPROFILE\.codebuddy\skills" -Target "
 
 文件格式：直接存储 markdown 正文，没有 yaml 头
 
-内容：复制本 skill 目录下的 `assets/AGENTS.example.md` 中的内容
+内容：复制本 skill 目录下的 `assets/AGENTS.example.md` 中的内容，并在末尾追加上述从 `config.md` 取值生成的「本机路径配置」段落。
 
 ### Codebuddy(IDE 或VS Code 插件)：
 
@@ -189,7 +198,7 @@ provider: 「英文用户名」
 ---
 ```
 
-内容：复制本 skill 目录下的 `assets/AGENTS.example.md` 中的内容
+内容：yaml 头之后，复制本 skill 目录下的 `assets/AGENTS.example.md` 中的内容，并在末尾追加上述从 `config.md` 取值生成的「本机路径配置」段落。
 
 ### Workbuddy
 
@@ -201,7 +210,7 @@ provider: 「英文用户名」
 
 内容格式：将 markdown 格式的内容进行JSON 字符串序列化（JSON.stringify）后，加到customPrompt字段的值中。
 
-内容：复制本 skill 目录下的 `assets/AGENTS.example.md` 中的内容。
+内容：复制本 skill 目录下的 `assets/AGENTS.example.md` 中的内容，在末尾追加上述从 `config.md` 取值生成的「本机路径配置」段落，将合并后的完整 markdown 内容按上述格式序列化后写入 `customPrompt`。
 
 ### DeepSeek Harness
 
@@ -211,7 +220,7 @@ provider: 「英文用户名」
 
 内容格式：无特殊要求，存储 md 文档内容即可。
 
-内容：复制本 skill 目录下的 `assets/AGENTS.example.md` 中的内容。
+内容：复制本 skill 目录下的 `assets/AGENTS.example.md` 中的内容，并在末尾追加上述从 `config.md` 取值生成的「本机路径配置」段落。
 
 ### 豆包（工作）
 
@@ -219,5 +228,5 @@ provider: 「英文用户名」
 
 存储位置：没有本地存储，只能走客户端界面：设置 → 工作模式设置 → 个性化 → 工作任务偏好指令。不过，同一个账号设置过，不同设备会同步（即云存储了相关设置）
 
-内容：复制本 skill 目录下的 `assets/AGENTS.example.md` 中的内容，由 Agent 把上述界面路径和待粘贴内容交给用户，等用户确认已完成后结束；该部分无法在本地自动验证。
+内容：复制本 skill 目录下的 `assets/AGENTS.example.md` 中的内容，并在末尾追加上述从 `config.md` 取值生成的「本机路径配置」段落，由 Agent 把上述界面路径和待粘贴内容（含追加的本机路径配置）交给用户，等用户确认已完成后结束；该部分无法在本地自动验证。
 
